@@ -26,18 +26,48 @@ Install the FTP daemon. tftpd is usually started via inetd these days so add (or
 
 `tftp            dgram   udp     wait    nobody  /usr/sbin/tcpd  /usr/sbin/in.tftpd /srv/tftp`
 
-Now you need to extract the boot loader from SunOS installation set. Such a set can be found on the Internet, for example [here](http://www.sun3arc.org/BootTapes/index.phtml).
+Now you need to extract the boot loader from SunOS installation set. Such a set can be found on the Internet, I got mine [here](http://www.sun3arc.org/BootTapes/index.phtml).
 
-    $ wget http://www.sun3arc.org/BootTapes/3.5/sun3_sunos3.5.tar.gz
+    ~$ wget http://www.sun3arc.org/BootTapes/3.5/sun3_sunos3.5.tar.gz
     ...
-    $ tar xfz sun3_sunos3.5.tar.gz
-    $ cd sun3_sunos3.5
-    $ tar xf sun3_pub.tar ./tftpboot/ndboot.sun3.private
-    $ cp tftpboot/ndboot.sun3.private /srv/tftp
-    # cd /srv/tftp
-    # ln -s ndboot.sun3.private C0A8010C
+    ~$ tar xfz sun3_sunos3.5.tar.gz
+    ~$ cd sun3_sunos3.5
+    ~/sun3_sunos3.5$ tar xf sun3_pub.tar ./tftpboot/ndboot.sun3.private
+    ~/sun3_sunos3.5# cp tftpboot/ndboot.sun3.private /srv/tftp
+    ~/sun3_sunos3.5# cd /srv/tftp
+    /usr/srv# ln -s ndboot.sun3.private C0A8010C
 
 ## NDD
+
+Download and build ndd:
+    ~$ git clone https://github.com/senjan/ndd
+    ~$ git clone http://github.com/ndevilla/iniparser.git
+    ~$ cd iniparser
+    ~/iniparser$ make
+    # cp libiniparser.so.1 /usr/local/lib/libiniparser.so
+    # cp src/iniparser.h src/dictionary.h /usr/local/include
+    ~/iniparser$ cd ../ndd
+    ~/ndd$ aclocal && autoconf && automake --add-missing
+    ~/ndd$ ./configure
+    ~/ndd$ make
+
+Modify ndd.ini to offer miniroot as nd0:
+    [nd0]
+    path=/path/to/sun3_sunos3.5/miniroot_sun3
+    mode=RO
+
+    [general]
+    log_level=2
+
+Now run ndd. If you use -d, it will stay at foreground logging at console:
+    # ./ndd -d
+    nd0 is /home/user/sun3_sunos3.5/miniroot_sun3. 4718592B (RO)
+    Lock file /var/lock/ndd.lock created, fd: 5
+
+    
+
+
+    
 
 # Configure the client
 
