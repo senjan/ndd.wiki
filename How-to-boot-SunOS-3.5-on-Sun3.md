@@ -52,7 +52,7 @@ Download and build ndd:
     ~/ndd$ ./configure
     ~/ndd$ make
 
-Modify ndd.ini to offer miniroot as nd0:
+Modify ndd.ini to offer miniroot as nd0. Also some reasonable logging level can be useful:
 
     [nd0]
     path=/path/to/sun3_sunos3.5/miniroot_sun3
@@ -61,10 +61,38 @@ Modify ndd.ini to offer miniroot as nd0:
     [general]
     log_level=2
 
-Now run ndd. If you use -d, it will stay at foreground logging at console:
+Run ndd:
+
     # ./ndd -d
     nd0 is /home/user/sun3_sunos3.5/miniroot_sun3. 4718592B (RO)
     Lock file /var/lock/ndd.lock created, fd: 5
+
+If you use -d, ndd will stay at foreground logging at console. If your ndd.ini is not in the current directory, you can use -c to specify it location (and also its name if necessary).
+
+Now you should be able to boot your Sun box:
+
+    Selftest Completed.                                                                   
+                                                                                      
+    Sun Workstation, Model Sun-3/50M.                                                     
+    ROM Rev Rev 2.7, 4MB memory installed, Serial #49100.                                 
+    Ethernet address 8:0:20:1:23:45.                                                      
+                                                                                      
+    > b le()
+    Boot: le(0,0,0)                                                                       
+    Using IP Address 192.168.1.12 = C0A8010C
+    Booting from tftp server at 192.168.1.3 = C0A80103                                    
+    Downloaded 31056 bytes from tftp server.
+
+    Boot: le(0,0,0)vmunix
+    Size: 494840+80288+106616 bytes
+    Sun UNIX 4.2 Release 3.5EXPORT (GENERIC) #1: Tue Dec 1 19:03:42 PST 1987
+    Copyright (c) 1986 by Sun Microsystems, Inc.
+    mem = 4096K (0x400000)
+    avail mem = 3203072
+    Ethernet address = 8:0:20:1:23:45
+    ...
+    root on nd0
+    using 44 buffers containing 360448 bytes of main memory
 
 # Configure the client
 
