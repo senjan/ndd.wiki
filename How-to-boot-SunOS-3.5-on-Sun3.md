@@ -40,6 +40,7 @@ Now you need to extract the boot loader from SunOS installation set. Such a set 
 ## NDD
 
 Download and build ndd:
+
     ~$ git clone https://github.com/senjan/ndd
     ~$ git clone http://github.com/ndevilla/iniparser.git
     ~$ cd iniparser
@@ -52,6 +53,7 @@ Download and build ndd:
     ~/ndd$ make
 
 Modify ndd.ini to offer miniroot as nd0:
+
     [nd0]
     path=/path/to/sun3_sunos3.5/miniroot_sun3
     mode=RO
@@ -63,11 +65,6 @@ Now run ndd. If you use -d, it will stay at foreground logging at console:
     # ./ndd -d
     nd0 is /home/user/sun3_sunos3.5/miniroot_sun3. 4718592B (RO)
     Lock file /var/lock/ndd.lock created, fd: 5
-
-    
-
-
-    
 
 # Configure the client
 
