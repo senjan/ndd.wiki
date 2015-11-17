@@ -60,7 +60,7 @@ Modify ndd.ini to offer miniroot as nd0. Also some reasonable logging level can 
 
     [nd1]
     path=/srv/ndd/swap_dump.img
-    mode=RW
+    mode=WR
 
     [general]
     log_level=2
@@ -78,7 +78,7 @@ Run ndd:
 
 If you use -d, ndd will stay at foreground logging at console. If your ndd.ini is not in the current directory, you can use -c to specify it location (and also its name if necessary).
 
-Now you should be able to boot your Sun box:
+Now you should be able to boot your Sun box into the miniroot:
 
     Selftest Completed.                                                                   
                                                                                       
@@ -86,7 +86,7 @@ Now you should be able to boot your Sun box:
     ROM Rev Rev 2.7, 4MB memory installed, Serial #49100.                                 
     Ethernet address 8:0:20:1:23:45.                                                      
                                                                                       
-    > **b le()**
+    > b le()
     Boot: le(0,0,0)                                                                       
     Using IP Address 192.168.1.12 = C0A8010C
     Booting from tftp server at 192.168.1.3 = C0A80103                                    
@@ -102,7 +102,63 @@ Now you should be able to boot your Sun box:
     ...
     root on nd0
     using 44 buffers containing 360448 bytes of main memory
+    WARNING: clock gained 4258 days -- CHECK AND RESET THE DATE!
+    Can't open checklist file: /etc/fstab
+    Reboot failed...help!
+    # ls
+    .MINIROOT       bin             etc             tmp
+    .profile        boot            lost+found      usr
+    a               dev             stand           vmunix
 
-# Configure the client
+## SunOS installation
 
-## First boot
+So we have verified that we are able to boot our Sun box, now we can install SunOS to a new ND disk. Let's create it:
+
+    # dd if=/dev/zero of=/srv/ndd/root.img count=409600
+
+and let's prepare also an installation data. First create an install script to automate things a bit. Choose whatever name you like, mine is install.sh:
+
+    #!/bin/sh
+
+    cd /a
+    /bin/tar xpvf /a/install/sun3_root.tar
+    /bin/tar xpvf /a/install/sun3_setup.tar
+    /bin/tar xpvf /a/install/sun3_pub.tar
+    /bin/tar xpvf /a/install/sun3_usr.tar
+
+    cd /a/usr
+    /bin/tar xpvf /a/install/sun3_debugging.tar
+    /bin/tar xpvf /a/install/sun3_demo.tar
+    /bin/tar xpvf /a/install/sun3_fortran.tar
+    /bin/tar xpvf /a/install/sun3_games.tar
+    /bin/tar xpvf /a/install/sun3_manual.tar
+    /bin/tar xpvf /a/install/sun3_networking.tar
+    /bin/tar xpvf /a/install/sun3_pascal.tar
+    /bin/tar xpvf /a/install/sun3_profiled_libraries.tar
+    /bin/tar xpvf /a/install/sun3_suncore.tar
+    /bin/tar xpvf /a/install/sun3_sunpro.tar
+    /bin/tar xpvf /a/install/sun3_sunview_demo.tar
+    /bin/tar xpvf /a/install/sun3_sunview_programmers.tar
+    /bin/tar xpvf /a/install/sun3_sunview_users.tar
+    /bin/tar xpvf /a/install/sun3_sys.tar
+    /bin/tar xpvf /a/install/sun3_system_v.tar
+    /bin/tar xpvf /a/install/sun3_text.tar
+    /bin/tar xpvf /a/install/sun3_user_diag.tar
+    /bin/tar xpvf /a/install/sun3_uucp.tar
+    /bin/tar xpvf /a/install/sun3_versatec.tar
+
+Now create the installation disk. In fact it is a tar file which contains all sun3_*.tar files from the installation set plus the script we just created:
+
+    # tar cf /srv/ndd/install.tar sun3_*.tar install.sh
+
+Add our new disks to ndd.ini:
+
+    [nd2]
+    path=/srv/ndd/root.img
+    mode=WR
+
+    [nd3]
+    path=/srv/ndd/install.tar
+    mode=RO
+
+Now reboot your Sun box.
