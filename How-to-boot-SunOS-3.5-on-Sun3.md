@@ -66,10 +66,12 @@ Modify ndd.ini to offer miniroot as nd0. Also some reasonable logging level can 
     log_level=2
 
 Create the dump & swap disk:
+
     # mkdir /srv/ndd
     # dd if=/dev/zero of=/srv/ndd/swap_dump.img bs=1M count=8
 
 Run ndd:
+
     # ./ndd -d
     nd0 is /home/user/sun3_sunos3.5/miniroot_sun3. 4718592B (RO)
     Lock file /var/lock/ndd.lock created, fd: 5
@@ -84,7 +86,7 @@ Now you should be able to boot your Sun box:
     ROM Rev Rev 2.7, 4MB memory installed, Serial #49100.                                 
     Ethernet address 8:0:20:1:23:45.                                                      
                                                                                       
-    > b le()
+    > **b le()**
     Boot: le(0,0,0)                                                                       
     Using IP Address 192.168.1.12 = C0A8010C
     Booting from tftp server at 192.168.1.3 = C0A80103                                    
