@@ -58,11 +58,18 @@ Modify ndd.ini to offer miniroot as nd0. Also some reasonable logging level can 
     path=/path/to/sun3_sunos3.5/miniroot_sun3
     mode=RO
 
+    [nd1]
+    path=/srv/ndd/swap_dump.img
+    mode=RW
+
     [general]
     log_level=2
 
-Run ndd:
+Create the dump & swap disk:
+    # mkdir /srv/ndd
+    # dd if=/dev/zero of=/srv/ndd/swap_dump.img bs=1M count=8
 
+Run ndd:
     # ./ndd -d
     nd0 is /home/user/sun3_sunos3.5/miniroot_sun3. 4718592B (RO)
     Lock file /var/lock/ndd.lock created, fd: 5
