@@ -151,14 +151,42 @@ Now create the installation disk. In fact it is a tar file which contains all su
 
     # tar cf /srv/ndd/install.tar sun3_*.tar install.sh
 
-Add our new disks to ndd.ini:
+Add our new disks to ndd.ini. Unfortunately ND client supports only 3 disks (nd0 thru nd2) so we need to replace our swap and dump with the install.tar. We also need to make the miniroot writable:
+
+    [nd0]
+    path=/srv/ndd/miniroot_sun3
+    mode=WR
+
+    [nd1]
+    path=/srv/ndd/install.tar
+    mode=RO
 
     [nd2]
     path=/srv/ndd/root.img
     mode=WR
 
-    [nd3]
-    path=/srv/ndd/install.tar
-    mode=RO
+After you rebooted the Sun box, create ND entries under /dev:
 
-Now reboot your Sun box.
+    # cd /dev
+    # ./MAKEDEV nd0
+    # ./MAKEDEV nd1
+    # ./MAKEDEV nd2
+Construct a new file system on the new root disk (nd2). The 2nd parameter is number of blocks (512bytes each) and mount it under /a:
+
+    # mkfs /dev/nd2 409600
+    /dev/nd2:       409600 sectors in 800 cylinders of 16 tracks, 32 sectors
+            209.7Mb in 50 cyl groups (16 c/g, 4.19Mb/g, 1920 i/g)
+    super-block backups (for fsck -b#) at:
+     32, 8256, 16480, 24704, 32928, 41152, 49376, 57600, 65824, 74048,
+     82272, 90496, 98720, 106944, 115168, 123392, 131104, 139328, 147552, 155776,
+     164000, 172224, 180448, 188672, 196896, 205120, 213344, 221568, 229792, 238016,
+     246240, 254464, 262176, 270400, 278624, 286848, 295072, 303296, 311520, 319744,
+     327968, 336192, 344416, 352640, 360864, 369088, 377312, 385536, 393248, 401472,
+    # > /etc/mtab
+    # mount /dev/nd2 /a
+Untar the installation set to /a/install:
+
+    # mkdir /a/install
+    # cd /a/install
+    # tar xfv /dev/nd1
+
