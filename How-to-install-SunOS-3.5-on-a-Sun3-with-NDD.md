@@ -189,4 +189,102 @@ Untar the installation set to /a/install:
     # mkdir /a/install
     # cd /a/install
     # tar xfv /dev/nd1
+    x sun3_client_image.tar, 1740800 bytes, 3400 tape blocks
+    x sun3_debugging.tar, 1126400 bytes, 2200 tape blocks
+    x sun3_demo.tar, 2355200 bytes, 4600 tape blocks
+    x sun3_fortran.tar, 1126400 bytes, 2200 tape blocks
+    x sun3_games.tar, 3686400 bytes, 7200 tape blocks
+    x sun3_manual.tar, 4812800 bytes, 9400 tape blocks
+    x sun3_networking.tar, 2355200 bytes, 4600 tape blocks
+    x sun3_pascal.tar, 1024000 bytes, 2000 tape blocks
+    x sun3_profiled_libraries.tar, 2457600 bytes, 4800 tape blocks
+    x sun3_pub.tar, 3993600 bytes, 7800 tape blocks
+    x sun3_root.tar, 1843200 bytes, 3600 tape blocks
+    x sun3_setup.tar, 1024000 bytes, 2000 tape blocks
+    x sun3_standalone_diags.tar, 102400 bytes, 200 tape blocks
+    x sun3_suncore.tar, 2867200 bytes, 5600 tape blocks
+    x sun3_sunpro.tar, 1024000 bytes, 2000 tape blocks
+    x sun3_sunview_demo.tar, 614400 bytes, 1200 tape blocks
+    x sun3_sunview_programmers.tar, 2457600 bytes, 4800 tape blocks
+    x sun3_sunview_users.tar, 2048000 bytes, 4000 tape blocks
+    x sun3_sys.tar, 2355200 bytes, 4600 tape blocks
+    x sun3_system_v.tar, 3686400 bytes, 7200 tape blocks
+    x sun3_text.tar, 819200 bytes, 1600 tape blocks
+    x sun3_user_diag.tar, 1843200 bytes, 3600 tape blocks
+    x sun3_usr.tar, 12390400 bytes, 24200 tape blocks
+    x sun3_uucp.tar, 614400 bytes, 1200 tape blocks
+    x sun3_versatec.tar, 6348800 bytes, 12400 tape blocks
+    x install.sh, 1006 bytes, 2 tape blocks
+    # ./install.sh
+    ...
 
+Create fstab file, disable ypbind, and create /dev entries:
+
+    # echo "/dev/nd0 / 4.2 rw 1 1" > /a/etc/fstab
+    # mv /a/etc/ypbind /a/etc/ypbind.1
+    # cd /a/dev
+    # ./MAKEDEV std
+    # ./MAKEDEV nd0
+    # ./MAKEDEV pty0
+    # /a/etc/halt
+    syncing disks... done
+    Unix Halted
+
+    >
+
+Now we should be able to boot SunOS from the new root. Update the ini file:
+
+    [nd0]
+    path=/srv/ndd/root.img
+    mode=WR
+
+    [nd1]
+    path=/srv/ndd/swap_dump.img
+    mode=WR
+
+and boot the box:
+    > b le()
+    Boot: le(0,0,0) 
+    Using IP Address 192.168.1.12 = C0A8010C
+    Booting from tftp server at 192.168.1.3 = C0A80103
+    Downloaded 31056 bytes from tftp server.
+
+    Boot: le(0,0,0)vmunix
+    Size: 494840+80288+106616 bytes
+    Sun UNIX 4.2 Release 3.5EXPORT (GENERIC) #1: Tue Dec 1 19:03:42 PST 1987
+    Copyright (c) 1986 by Sun Microsystems, Inc.
+    mem = 4096K (0x400000)
+    avail mem = 3203072
+    Ethernet address = 8:0:20:1:23:45
+    si0 at obio 140000 pri 2 
+    sd0 at si0 slave 0
+    sd1 at si0 slave 1
+    sd2 at si0 slave 8
+    sd3 at si0 slave 9
+    st0 at si0 slave 32
+    st1 at si0 slave 40
+    zs0 at obio 20000 pri 3 
+    zs1 at obio 0 pri 3 
+    le0 at obio 120000 pri 3 
+    bwtwo0 at obmem 100000 pri 4 
+    bwtwo0: resolution 1152 x 900
+    sd0:  scsi bus failure
+    si0:  sd0, unit offline
+    sd0:  scsi bus failure
+    si0:  sd0, unit offline
+    root on nd0
+    using 44 buffers containing 360448 bytes of main memory
+    /dev/nd0: 5495 files, 122343 used, 69640 free (360 frags, 8660 blocks)
+    Automatic reboot in progress...
+    Mon Aug  2 15:22:45 PDT 1999
+    starting rpc and net services: portmap router biod.
+    local daemons: statd lockd.
+    preserving editor files
+    clearing /tmp
+    standard daemons: update cron uucp.
+    starting network: inet.
+    Mon Aug  2 15:22:54 PDT 1999
+
+    noname login: 
+
+## Basic configuration
