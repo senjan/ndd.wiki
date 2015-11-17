@@ -124,9 +124,9 @@ and let's prepare also an installation data. First create an install script to a
     /bin/tar xpvf /a/install/sun3_root.tar
     /bin/tar xpvf /a/install/sun3_setup.tar
     /bin/tar xpvf /a/install/sun3_pub.tar
-    /bin/tar xpvf /a/install/sun3_usr.tar
 
     cd /a/usr
+    /bin/tar xpvf /a/install/sun3_usr.tar
     /bin/tar xpvf /a/install/sun3_debugging.tar
     /bin/tar xpvf /a/install/sun3_demo.tar
     /bin/tar xpvf /a/install/sun3_fortran.tar
