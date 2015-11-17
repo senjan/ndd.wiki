@@ -243,6 +243,7 @@ Now we should be able to boot SunOS from the new root. Update the ini file:
     mode=WR
 
 and boot the box:
+
     > b le()
     Boot: le(0,0,0) 
     Using IP Address 192.168.1.12 = C0A8010C
